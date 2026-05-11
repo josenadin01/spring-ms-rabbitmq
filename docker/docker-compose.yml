@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: alurafood-mysql
+    restart: always
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql/dados:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+
+  rabbitmq:
+    image: rabbitmq:3.10-management
+    container_name: rabbitmq
+    restart: always
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - ./rabbitmq/dados:/var/lib/rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: josenadin
+      RABBITMQ_DEFAULT_PASS: pwd
